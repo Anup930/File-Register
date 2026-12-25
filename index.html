@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redirecting… — File Register | Gretex Group</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📂</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Fallback auto-redirect after 3 seconds -->
+  <meta http-equiv="refresh" content="3;url=https://file-register-omega.vercel.app">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f4f6f9;
+      color: #1f2937;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .redirect-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 40px 32px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      border: 1px solid #e5e7eb;
+    }
+    .icon {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+    }
+    .badge {
+      display: inline-block;
+      background: #e8f0fe;
+      color: #1a73e8;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #111827;
+    }
+    p {
+      font-size: 0.92rem;
+      color: #4b5563;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid #e5e7eb;
+      border-top-color: #1a73e8;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto 20px;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .btn {
+      display: inline-block;
+      background: #1a73e8;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 12px 24px;
+      border-radius: 8px;
+      transition: background 0.2s ease;
+      width: 100%;
+    }
+    .btn:hover {
+      background: #1557b0;
+    }
+    .url-hint {
+      margin-top: 16px;
+      font-size: 0.78rem;
+      color: #6b7280;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="redirect-card">
+    <div class="icon">📂</div>
+    <div class="badge">Gretex Group</div>
+    <h1>We've Moved to a New Address</h1>
+    <p>
+      The Physical File Register is now hosted on a new portal. You will be redirected automatically in <strong id="countdown">3</strong> seconds…
+    </p>
+    <div class="spinner"></div>
+    <a href="https://file-register-omega.vercel.app" class="btn">
+      Go to New Portal →
+    </a>
+    <div class="url-hint">
+      https://file-register-omega.vercel.app
+    </div>
+  </div>
+
+  <script>
+    const targetUrl = "https://file-register-omega.vercel.app";
+    let seconds = 3;
+    const countdownEl = document.getElementById("countdown");
+
+    const timer = setInterval(() => {
+      seconds -= 1;
+      if (countdownEl && seconds >= 0) {
+        countdownEl.textContent = seconds;
+      }
+      if (seconds <= 0) {
+        clearInterval(timer);
+        window.location.replace(targetUrl);
+      }
+    }, 1000);
+  </script>
+
+</body>
+</html>
